@@ -1,0 +1,151 @@
+﻿@page
+@model Assignment_AS.Pages.Accounts.RegisterModel
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">Let’s get you started</div>
+    <div class="auth-subtitle">Enter the details to get going</div>
+
+    <form method="post" enctype="multipart/form-data" id="registerForm">
+      @Html.AntiForgeryToken()
+      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+
+      <div class="form-grid">
+
+        <div class="f-field">
+          <div class="f-label">First Name*</div>
+          <input asp-for="Input.FirstName" />
+          <div class="f-error"><span asp-validation-for="Input.FirstName"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Last Name*</div>
+          <input asp-for="Input.LastName" />
+          <div class="f-error"><span asp-validation-for="Input.LastName"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Email Address*</div>
+          <input asp-for="Input.Email" />
+          <div class="f-error"><span asp-validation-for="Input.Email"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Mobile Number*</div>
+          <input asp-for="Input.MobileNo" />
+          <div class="f-error"><span asp-validation-for="Input.MobileNo"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Billing Address*</div>
+          <input asp-for="Input.BillingAddress" />
+          <div class="f-error"><span asp-validation-for="Input.BillingAddress"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Shipping Address*</div>
+          <input asp-for="Input.ShippingAddress" />
+          <div class="f-hint">Special characters allowed</div>
+          <div class="f-error"><span asp-validation-for="Input.ShippingAddress"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Credit Card Number*</div>
+          <input asp-for="Input.CreditCardNo" />
+          <div class="f-hint">Stored encrypted in database</div>
+          <div class="f-error"><span asp-validation-for="Input.CreditCardNo"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Photo (JPG only)*</div>
+          <input asp-for="Input.Photo" type="file" accept=".jpg,.jpeg,image/jpeg" />
+          <div class="f-hint">Max 2MB</div>
+          <div class="f-error"><span asp-validation-for="Input.Photo"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Password*</div>
+          <input asp-for="Input.Password" type="password" id="pw" />
+          <div class="f-hint" id="pwHint">
+            Need: 12+ chars, Upper, Lower, Digit, Symbol
+          </div>
+          <div class="f-error"><span asp-validation-for="Input.Password"></span></div>
+        </div>
+
+        <div class="f-field">
+          <div class="f-label">Confirm Password*</div>
+          <input asp-for="Input.ConfirmPassword" type="password" />
+          <div class="f-error"><span asp-validation-for="Input.ConfirmPassword"></span></div>
+        </div>
+
+      </div>
+
+      <div class="f-error" style="margin-top:14px;">
+        <div asp-validation-summary="All"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-next" type="submit">Next</button>
+      </div>
+
+      <div style="text-align:center; margin-top:12px;">
+        <span class="auth-subtitle">Already have an account?</span>
+        <a asp-page="/Accounts/Login">Login</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+@section Scripts {
+  <!-- reCAPTCHA v3: render site key and request token on submit -->
+  <script src="https://www.google.com/recaptcha/api.js?render=@Model.ReCaptchaSiteKey"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('registerForm');
+      const siteKey = '@Model.ReCaptchaSiteKey';
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (typeof grecaptcha === 'undefined') {
+          console.warn('grecaptcha not available; submitting without token');
+          form.submit();
+          return;
+        }
+
+        grecaptcha.ready(function () {
+          grecaptcha.execute(siteKey, { action: 'register' }).then(function (token) {
+            const hidden = document.getElementById('g-recaptcha-response');
+            if (hidden) hidden.value = token;
+            form.submit();
+          }).catch(function (err) {
+            console.error('grecaptcha.execute error', err);
+            form.submit();
+          });
+        });
+      }, { passive: false });
+    });
+  </script>
+
+  <script>
+    // Password hint behaviour
+    const pw = document.getElementById("pw");
+    const hint = document.getElementById("pwHint");
+
+    pw?.addEventListener("input", () => {
+      const v = pw.value || "";
+      const ok =
+        v.length >= 12 &&
+        /[A-Z]/.test(v) &&
+        /[a-z]/.test(v) &&
+        /[0-9]/.test(v) &&
+        /[^A-Za-z0-9]/.test(v);
+
+      hint.textContent = ok
+        ? "Strong password ✅"
+        : "Need: 12+ chars, Upper, Lower, Digit, Symbol";
+    });
+  </script>
+}

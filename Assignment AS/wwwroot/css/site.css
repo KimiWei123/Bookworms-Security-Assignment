@@ -1,0 +1,176 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Register UI*/
+.auth-wrap {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 14px;
+    background: radial-gradient(circle at 20% 10%, #f3f4ff 0%, #f8f9ff 35%, #ffffff 100%);
+}
+
+.auth-card {
+    width: min(980px, 100%);
+    background: rgba(255,255,255,0.92);
+    border: 1px solid #ececf6;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(20, 20, 60, 0.08);
+    padding: 28px 28px 24px;
+}
+
+.auth-title {
+    font-weight: 800;
+    font-size: 34px;
+    letter-spacing: -0.6px;
+    text-align: center;
+    margin: 6px 0 4px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #7b7b90;
+    margin-bottom: 18px;
+}
+
+/* Stepper */
+.stepper-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0 22px;
+    align-items: center;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #9aa0aa;
+    font-weight: 600;
+}
+
+.step-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #cfd3dc;
+    background: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: #e9ecf3;
+    margin-left: 6px;
+}
+
+.step-active {
+    color: #3a2bd1;
+}
+
+    .step-active .step-dot {
+        border-color: #3a2bd1;
+        color: #3a2bd1;
+    }
+
+/* Inputs */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 22px;
+}
+
+@media (max-width: 820px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.f-label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #1f2430;
+    margin-bottom: 6px;
+}
+
+.f-field input, .f-field textarea, .f-field select {
+    width: 100%;
+    border: 1px solid #e3e6ef;
+    border-radius: 12px;
+    padding: 14px 14px;
+    outline: none;
+    background: #fff;
+}
+
+.f-field textarea {
+    min-height: 54px;
+    resize: vertical;
+}
+
+    .f-field input:focus, .f-field textarea:focus, .f-field select:focus {
+        border-color: #b9b3ff;
+        box-shadow: 0 0 0 4px rgba(58,43,209,0.10);
+    }
+
+.f-hint {
+    font-size: 12px;
+    color: #7b7b90;
+    margin-top: 6px;
+}
+
+.f-error {
+    font-size: 12px;
+    color: #dc3545;
+    margin-top: 6px;
+}
+
+/* Validation from ASP.NET */
+.input-validation-error {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 4px rgba(220,53,69,0.08) !important;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.btn-next {
+    background: #3a2bd1;
+    border: none;
+    color: #fff;
+    padding: 12px 38px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+    .btn-next:hover {
+        filter: brightness(0.96);
+    }

@@ -1,0 +1,93 @@
+﻿@page
+@model Assignment_AS.Pages.VerifyOtpModel
+
+<div class="auth-wrap">
+    <div class="auth-card">
+
+        <div class="auth-title">Verify Your Identity</div>
+        <div class="auth-subtitle">
+            Enter the One-Time Password (OTP) sent to your email.<br />
+            OTP is valid for approximately <b>5 minutes</b>.
+        </div>
+
+        @* Info / success message *@
+        @if (TempData["Msg"] != null)
+        {
+            <div class="f-hint" style="margin-bottom:14px;">
+                @TempData["Msg"]
+            </div>
+        }
+
+        <!-- Removed asp-antiforgery="false" and added antiforgery token -->
+        <form method="post" style="max-width:420px; margin:0 auto;">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Input.Email" />
+
+            <div class="f-field">
+                <div class="f-label">One-Time Password*</div>
+                <input asp-for="Input.Otp" autocomplete="one-time-code" />
+                <div class="f-error">
+                    <span asp-validation-for="Input.Otp"></span>
+                </div>
+            </div>
+
+            @* Show server-side errors *@
+            <div class="f-error" style="margin-top:14px;">
+                <div asp-validation-summary="All"></div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-next" type="submit">
+                    Verify OTP
+                </button>
+            </div>
+        </form>
+
+        <form method="post" asp-page-handler="Resend" style="margin-top:10px;">
+            @Html.AntiForgeryToken()
+            <div class="actions">
+                <button class="btn-secondary"
+                        type="submit"
+                        @(Model.CooldownLeft > 0 ? "disabled" : "")>
+                    Resend OTP
+                    @if (Model.CooldownLeft > 0)
+                    {
+                        <span> (@Model.CooldownLeft s)</span>
+                    }
+                </button>
+            </div>
+        </form>
+
+        <div style="text-align:center; margin-top:12px;">
+            <span class="auth-subtitle">Entered wrong email?</span>
+            <a asp-page="/Accounts/Login">Back to Login</a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // simple visual countdown (no backend logic here)
+        let left = @Model.CooldownLeft;
+        const btn = document.querySelector(".btn-secondary");
+
+        if (btn) {
+            const tick = () => {
+                if (left > 0) {
+                    btn.disabled = true;
+                    btn.innerText = `Resend OTP (${left}s)`;
+                    left--;
+                    setTimeout(tick, 1000);
+                } else {
+                    btn.disabled = false;
+                    btn.innerText = "Resend OTP";
+                }
+            };
+            tick();
+        }
+    </script>
+}

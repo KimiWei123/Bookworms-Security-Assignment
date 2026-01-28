@@ -1,0 +1,397 @@
+﻿@page
+@model Assignment_AS.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    /* ====== Personal Info UI (Index) ====== */
+    .pi-wrap {
+        min-height: calc(100vh - 140px);
+        background: #f6f7fb;
+        padding: 28px 18px;
+    }
+
+    .pi-shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 22px;
+        align-items: start;
+    }
+    /* Edit button*/
+    .pi-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .pi-editbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        border: 1px solid rgba(0,0,0,.10);
+        background: #ffffff;
+        color: #111827;
+        box-shadow: 0 10px 22px rgba(0,0,0,.06);
+        height: 44px;
+        margin-top: 10px;
+    }
+
+        .pi-editbtn:hover {
+            background: #111827;
+            color: #fff;
+        }
+
+
+    /* Left sidebar */
+    .pi-side {
+        background: #f6f7fb;
+        border-radius: 18px;
+        padding: 14px;
+    }
+
+    .pi-user {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(255,255,255,.55);
+        border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .pi-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #e9ebf3;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,.06);
+    }
+
+        .pi-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .pi-user-name {
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .pi-user-email {
+        margin: 2px 0 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .pi-nav {
+        margin-top: 14px;
+        padding: 10px 6px;
+    }
+
+        .pi-nav a {
+            display: block;
+            padding: 10px 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+            .pi-nav a.active {
+                background: rgba(255,255,255,.85);
+                border: 1px solid rgba(0,0,0,.06);
+                color: #f97316;
+            }
+
+            .pi-nav a.muted {
+                font-weight: 650;
+                color: #6b7280;
+            }
+
+    /* Right content */
+    .pi-main {
+        background: #f6f7fb;
+        padding: 10px 6px;
+    }
+
+    .pi-title {
+        font-size: 36px;
+        font-weight: 900;
+        margin: 6px 0 6px;
+        letter-spacing: -0.4px;
+    }
+
+    .pi-desc {
+        margin: 0 0 18px;
+        color: #6b7280;
+        max-width: 680px;
+        line-height: 1.35;
+    }
+
+    .pi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .pi-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 18px 18px;
+        border: 1px solid rgba(0,0,0,.06);
+        box-shadow: 0 12px 28px rgba(0,0,0,.06);
+        min-height: 92px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: center;
+    }
+
+        .pi-card h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 900;
+            color: #111827;
+        }
+
+        .pi-card p {
+            margin: 6px 0 0;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+    .pi-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: rgba(249,115,22,.12);
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+    }
+
+        .pi-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #f97316;
+        }
+
+    /* Single wide card */
+    .pi-span-2 {
+        grid-column: span 2;
+    }
+
+    /* Admin link small chip */
+    .pi-admin {
+        margin-top: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 900;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: #111827;
+        color: #fff;
+    }
+
+        .pi-admin:hover {
+            opacity: .92;
+        }
+
+    /* Responsive */
+    @@media (max-width: 880px) {
+        .pi-shell
+
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .pi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pi-span-2 {
+        grid-column: auto;
+    }
+
+    }
+</style>
+
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <div class="pi-wrap">
+        <div class="pi-shell">
+            <!-- LEFT SIDEBAR -->
+            <aside class="pi-side">
+                <div class="pi-user">
+                    <div class="pi-avatar">
+                        @if (!string.IsNullOrWhiteSpace(Model.PhotoPath))
+                        {
+                            <img src="@Model.PhotoPath" alt="Profile photo" />
+                        }
+                        else
+                        {
+                            <!-- fallback avatar icon -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2">
+                                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        }
+                    </div>
+
+                    <div>
+                        <p class="pi-user-name">@Model.FullName</p>
+                        <p class="pi-user-email">@User.Identity!.Name</p>
+                    </div>
+                </div>
+
+                <nav class="pi-nav">
+                    <a class="active" href="javascript:void(0)">Personal information</a>
+                    
+                </nav>
+            </aside>
+
+            <!-- RIGHT CONTENT -->
+            <main class="pi-main">
+                <div class="pi-head">
+                    <div>
+                        <div class="pi-title">Personal information</div>
+                        <p class="pi-desc">
+                            Manage your personal information, including phone number and email address where you can be contacted.
+                        </p>
+                    </div>
+
+                    <a class="pi-editbtn" asp-page="/Accounts/EditProfile">
+                        Edit
+                    </a>
+                </div>
+
+
+                <section class="pi-grid">
+                    <!-- Name -->
+                    <div class="pi-card">
+                        <div>
+                            <h4>Name</h4>
+                            <p>@Model.FullName</p>
+                        </div>
+                        <div class="pi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Contactable at -->
+                    <div class="pi-card">
+                        <div>
+                            <h4>Contactable at</h4>
+                            <p>@User.Identity!.Name</p>
+                        </div>
+                        <div class="pi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M4 4h16v16H4z"></path>
+                                <path d="M4 7l8 6 8-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="pi-card">
+                        <div>
+                            <h4>Mobile No</h4>
+                            <p>@Model.MobileNo</p>
+                        </div>
+                        <div class="pi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M7 2h10v20H7z"></path>
+                                <path d="M11 18h2"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Billing -->
+                    <div class="pi-card">
+                        <div>
+                            <h4>Billing Address</h4>
+                            <p>@Model.BillingAddress</p>
+                        </div>
+                        <div class="pi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M3 10l9-7 9 7v11H3z"></path>
+                                <path d="M9 21V12h6v9"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Shipping (wide) -->
+                    <div class="pi-card pi-span-2">
+                        <div>
+                            <h4>Shipping Address</h4>
+                            <p>@Model.ShippingAddress</p>
+                        </div>
+                        <div class="pi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M3 7h18"></path>
+                                <path d="M3 12h18"></path>
+                                <path d="M3 17h18"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Credit Card (wide) -->
+                    <div class="pi-card pi-span-2">
+                        <div>
+                            <h4>Billing &amp; Payments</h4>
+                            <p>Credit Card: @Model.MaskedCard</p>
+                        </div>
+                        <div class="pi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M2 7h20v10H2z"></path>
+                                <path d="M2 10h20"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="pi-admin" asp-page="/Admin/Dashboard">
+                        Admin Dashboard
+                        <span aria-hidden="true">→</span>
+                    </a>
+                }
+            </main>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container py-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="mb-2">Welcome to Bookworm Online</h2>
+                <p class="text-muted mb-0">
+                    Login or Register to unlock exclusive features!
+                </p>
+            </div>
+        </div>
+    </div>
+}
