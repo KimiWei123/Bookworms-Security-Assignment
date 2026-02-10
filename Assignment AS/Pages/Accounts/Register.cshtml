@@ -2,150 +2,207 @@
 @model Assignment_AS.Pages.Accounts.RegisterModel
 
 <div class="auth-wrap">
-  <div class="auth-card">
-    <div class="auth-title">Let’s get you started</div>
-    <div class="auth-subtitle">Enter the details to get going</div>
+    <div class="auth-card">
 
-    <form method="post" enctype="multipart/form-data" id="registerForm">
-      @Html.AntiForgeryToken()
-      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+        <div class="auth-title">Let’s get you started</div>
+        <div class="auth-subtitle">Enter the details to get going</div>
 
-      <div class="form-grid">
+        <!-- Re-enabled antiforgery token (removed asp-antiforgery="false") -->
+        <form method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
 
-        <div class="f-field">
-          <div class="f-label">First Name*</div>
-          <input asp-for="Input.FirstName" />
-          <div class="f-error"><span asp-validation-for="Input.FirstName"></span></div>
-        </div>
+            <div class="form-grid">
 
-        <div class="f-field">
-          <div class="f-label">Last Name*</div>
-          <input asp-for="Input.LastName" />
-          <div class="f-error"><span asp-validation-for="Input.LastName"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">First Name*</div>
+                    <input asp-for="Input.FirstName" inputmode="text" pattern="[A-Za-z '\-]+" maxlength="50" />
+                    <div class="f-error"><span asp-validation-for="Input.FirstName"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Email Address*</div>
-          <input asp-for="Input.Email" />
-          <div class="f-error"><span asp-validation-for="Input.Email"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Last Name*</div>
+                    <input asp-for="Input.LastName" inputmode="text" pattern="[A-Za-z '\-]+" maxlength="50" />
+                    <div class="f-error"><span asp-validation-for="Input.LastName"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Mobile Number*</div>
-          <input asp-for="Input.MobileNo" />
-          <div class="f-error"><span asp-validation-for="Input.MobileNo"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Email Address*</div>
+                    <input asp-for="Input.Email" />
+                    <div class="f-error"><span asp-validation-for="Input.Email"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Billing Address*</div>
-          <input asp-for="Input.BillingAddress" />
-          <div class="f-error"><span asp-validation-for="Input.BillingAddress"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Mobile Number*</div>
+                    <input asp-for="Input.MobileNo" inputmode="numeric" pattern="\d{8}" maxlength="8" />
+                    <div class="f-error"><span asp-validation-for="Input.MobileNo"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Shipping Address*</div>
-          <input asp-for="Input.ShippingAddress" />
-          <div class="f-hint">Special characters allowed</div>
-          <div class="f-error"><span asp-validation-for="Input.ShippingAddress"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Billing Address*</div>
+                    <input asp-for="Input.BillingAddress" />
+                    <div class="f-error"><span asp-validation-for="Input.BillingAddress"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Credit Card Number*</div>
-          <input asp-for="Input.CreditCardNo" />
-          <div class="f-hint">Stored encrypted in database</div>
-          <div class="f-error"><span asp-validation-for="Input.CreditCardNo"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Shipping Address*</div>
+                    <input asp-for="Input.ShippingAddress" />
+                    <div class="f-hint">Special characters allowed</div>
+                    <div class="f-error"><span asp-validation-for="Input.ShippingAddress"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Photo (JPG only)*</div>
-          <input asp-for="Input.Photo" type="file" accept=".jpg,.jpeg,image/jpeg" />
-          <div class="f-hint">Max 2MB</div>
-          <div class="f-error"><span asp-validation-for="Input.Photo"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Credit Card Number*</div>
+                    <input asp-for="Input.CreditCardNo" inputmode="numeric" maxlength="16" />
+                    <div class="f-hint">Stored encrypted in database</div>
+                    <div class="f-error"><span asp-validation-for="Input.CreditCardNo"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Password*</div>
-          <input asp-for="Input.Password" type="password" id="pw" />
-          <div class="f-hint" id="pwHint">
-            Need: 12+ chars, Upper, Lower, Digit, Symbol
-          </div>
-          <div class="f-error"><span asp-validation-for="Input.Password"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Photo (JPG only)*</div>
+                    <input asp-for="Input.Photo" type="file" accept=".jpg,.jpeg,image/jpeg" />
+                    <div class="f-hint">Max2MB</div>
+                    <div class="f-error"><span asp-validation-for="Input.Photo"></span></div>
+                </div>
 
-        <div class="f-field">
-          <div class="f-label">Confirm Password*</div>
-          <input asp-for="Input.ConfirmPassword" type="password" />
-          <div class="f-error"><span asp-validation-for="Input.ConfirmPassword"></span></div>
-        </div>
+                <div class="f-field">
+                    <div class="f-label">Password*</div>
+                    <input asp-for="Input.Password" type="password" id="pw" />
+                    <div class="f-hint" id="pwHint">
+                        Need:12+ chars, Upper, Lower, Digit, Symbol
+                    </div>
+                    <div class="f-error"><span asp-validation-for="Input.Password"></span></div>
+                </div>
 
-      </div>
+                <div class="f-field">
+                    <div class="f-label">Confirm Password*</div>
+                    <input asp-for="Input.ConfirmPassword" type="password" />
+                    <div class="f-error"><span asp-validation-for="Input.ConfirmPassword"></span></div>
+                </div>
 
-      <div class="f-error" style="margin-top:14px;">
-        <div asp-validation-summary="All"></div>
-      </div>
+            </div>
 
-      <div class="actions">
-        <button class="btn-next" type="submit">Next</button>
-      </div>
+            <div style="margin-top:12px;">
+                <!-- reCAPTCHA v3 token will be added as hidden input -->
+                <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+            </div>
 
-      <div style="text-align:center; margin-top:12px;">
-        <span class="auth-subtitle">Already have an account?</span>
-        <a asp-page="/Accounts/Login">Login</a>
-      </div>
-    </form>
-  </div>
+            <div class="f-error" style="margin-top:14px;">
+                <div asp-validation-summary="All"></div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-next" type="submit">Next</button>
+            </div>
+
+            <div style="text-align:center; margin-top:12px;">
+                <span class="auth-subtitle">Already have an account?</span>
+                <a asp-page="/Accounts/Login">Login</a>
+            </div>
+
+        </form>
+
+    </div>
 </div>
 
 @section Scripts {
-  <!-- reCAPTCHA v3: render site key and request token on submit -->
-  <script src="https://www.google.com/recaptcha/api.js?render=@Model.ReCaptchaSiteKey"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=@Model.ReCaptchaSiteKey"></script>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const form = document.getElementById('registerForm');
-      const siteKey = '@Model.ReCaptchaSiteKey';
-      if (!form) return;
+    <script>
+        // request v3 token for 'register' action and set hidden input
+        grecaptcha.ready(function () {
+            grecaptcha.execute('@Model.ReCaptchaSiteKey', { action: 'register' }).then(function (token) {
+                var el = document.getElementById('g-recaptcha-response');
+                if (el) el.value = token;
+            });
+        });
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        if (typeof grecaptcha === 'undefined') {
-          console.warn('grecaptcha not available; submitting without token');
-          form.submit();
-          return;
+        // client-side: block invalid characters on keypress and paste
+        function allowOnlyLetters(e) {
+            var k = e.which || e.keyCode;
+            var ch = String.fromCharCode(k);
+            if (!/^[A-Za-z '\-]$/.test(ch) && k !==8 && k !==13 && k !==9) {
+                e.preventDefault();
+            }
         }
 
-        grecaptcha.ready(function () {
-          grecaptcha.execute(siteKey, { action: 'register' }).then(function (token) {
-            const hidden = document.getElementById('g-recaptcha-response');
-            if (hidden) hidden.value = token;
-            form.submit();
-          }).catch(function (err) {
-            console.error('grecaptcha.execute error', err);
-            form.submit();
-          });
+        function allowOnlyDigits(e) {
+            var k = e.which || e.keyCode;
+            var ch = String.fromCharCode(k);
+            if (!/^[0-9]$/.test(ch) && k !==8 && k !==13 && k !==9) {
+                e.preventDefault();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var fName = document.querySelector('input[name="Input.FirstName"]');
+            var lName = document.querySelector('input[name="Input.LastName"]');
+            var mobile = document.querySelector('input[name="Input.MobileNo"]');
+            var cc = document.querySelector('input[name="Input.CreditCardNo"]');
+            var photo = document.querySelector('input[name="Input.Photo"]');
+
+            if (fName) {
+                fName.addEventListener('keypress', allowOnlyLetters);
+                fName.addEventListener('paste', function (e) {
+                    var txt = (e.clipboardData || window.clipboardData).getData('text');
+                    if (!/^[A-Za-z '\-\s]+$/.test(txt)) e.preventDefault();
+                });
+            }
+            if (lName) {
+                lName.addEventListener('keypress', allowOnlyLetters);
+                lName.addEventListener('paste', function (e) {
+                    var txt = (e.clipboardData || window.clipboardData).getData('text');
+                    if (!/^[A-Za-z '\-\s]+$/.test(txt)) e.preventDefault();
+                });
+            }
+            if (mobile) {
+                mobile.addEventListener('keypress', allowOnlyDigits);
+                mobile.addEventListener('paste', function (e) {
+                    var txt = (e.clipboardData || window.clipboardData).getData('text');
+                    if (!/^\d{0,8}$/.test(txt)) e.preventDefault();
+                });
+            }
+            if (cc) {
+                cc.addEventListener('keypress', allowOnlyDigits);
+                cc.addEventListener('paste', function (e) {
+                    var txt = (e.clipboardData || window.clipboardData).getData('text');
+                    if (!/^\d{0,16}$/.test(txt)) e.preventDefault();
+                });
+            }
+            if (photo) {
+                photo.addEventListener('change', function (e) {
+                    var f = e.target.files[0];
+                    if (f) {
+                        if (!/^image\/(jpeg|jpg)$/.test(f.type)) {
+                            alert('Only JPG images are allowed.');
+                            e.target.value = '';
+                            return;
+                        }
+                        if (f.size >2 *1024 *1024) {
+                            alert('File too large. Max2MB.');
+                            e.target.value = '';
+                            return;
+                        }
+                    }
+                });
+            }
+
+            const pw = document.getElementById("pw");
+            const hint = document.getElementById("pwHint");
+
+            pw?.addEventListener("input", () => {
+                const v = pw.value || "";
+                const ok =
+                    v.length >=12 &&
+                    /[A-Z]/.test(v) &&
+                    /[a-z]/.test(v) &&
+                    /[0-9]/.test(v) &&
+                    /[^A-Za-z0-9]/.test(v);
+
+                hint.textContent = ok
+                    ? "Strong password ✅"
+                    : "Need:12+ chars, Upper, Lower, Digit, Symbol";
+            });
         });
-      }, { passive: false });
-    });
-  </script>
-
-  <script>
-    // Password hint behaviour
-    const pw = document.getElementById("pw");
-    const hint = document.getElementById("pwHint");
-
-    pw?.addEventListener("input", () => {
-      const v = pw.value || "";
-      const ok =
-        v.length >= 12 &&
-        /[A-Z]/.test(v) &&
-        /[a-z]/.test(v) &&
-        /[0-9]/.test(v) &&
-        /[^A-Za-z0-9]/.test(v);
-
-      hint.textContent = ok
-        ? "Strong password ✅"
-        : "Need: 12+ chars, Upper, Lower, Digit, Symbol";
-    });
-  </script>
+    </script>
+    <partial name="_ValidationScriptsPartial" />
 }

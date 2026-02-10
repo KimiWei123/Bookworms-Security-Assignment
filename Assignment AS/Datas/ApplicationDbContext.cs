@@ -11,5 +11,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         : base(options) { }
 
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
-    public DbSet<Assignment_AS.Models.UserSession> UserSessions { get; set; } = null!;
+
+    // Added UserSessions DbSet used by SessionValidationMiddleware
+    public DbSet<UserSession> UserSessions => Set<UserSession>();
+
+    // Password history
+    public DbSet<PasswordHistory> PasswordHistories => Set<PasswordHistory>();
 }

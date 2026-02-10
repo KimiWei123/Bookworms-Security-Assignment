@@ -5,16 +5,20 @@ namespace Assignment_AS.ViewModels;
 public class RegisterAcc
 {
     [Required, MaxLength(50)]
+    [RegularExpression(@"^[A-Za-z]+(?:[ '\-][A-Za-z]+)*$", ErrorMessage = "First name may only contain letters, spaces, hyphens or apostrophes.")]
     public string FirstName { get; set; } = "";
 
     [Required, MaxLength(50)]
+    [RegularExpression(@"^[A-Za-z]+(?:[ '\-][A-Za-z]+)*$", ErrorMessage = "Last name may only contain letters, spaces, hyphens or apostrophes.")]
     public string LastName { get; set; } = "";
 
     [Required]
+    [RegularExpression(@"^\d{16}$", ErrorMessage = "Credit Card must be16 digits.")]
+    [StringLength(16, MinimumLength = 16, ErrorMessage = "Credit Card must be16 digits.")]
     public string CreditCardNo { get; set; } = "";
 
     [Required, MaxLength(20)]
-    [RegularExpression(@"^\d{8,20}$", ErrorMessage = "Mobile No must be digits only (8–20 digits).")]
+    [RegularExpression(@"^\d{8}$", ErrorMessage = "Mobile No must be exactly8 digits.")]
     public string MobileNo { get; set; } = "";
 
     [Required, MaxLength(200)]

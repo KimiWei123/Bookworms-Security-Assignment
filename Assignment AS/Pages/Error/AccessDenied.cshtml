@@ -1,0 +1,14 @@
+@page
+@model Assignment_AS.Pages.Error.AccessDeniedModel
+@{
+ ViewData["Title"] = "Access Denied";
+}
+
+<div class="auth-wrap">
+ <div class="auth-card" style="max-width:640px; margin:0 auto;">
+ <h1>Access denied</h1>
+ <p>You don't have permission to access this resource.</p>
+ <p>If you believe this is an error, contact support or sign in with an account that has the appropriate permissions.</p>
+ <p><a asp-page="/Accounts/Login">Sign in</a> or return to the <a asp-page="/Index">home page</a>.</p>
+ </div>
+</div>

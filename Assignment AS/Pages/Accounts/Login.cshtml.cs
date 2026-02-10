@@ -4,6 +4,7 @@ using Assignment_AS.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Text.Json;
 
 namespace Assignment_AS.Pages.Accounts;
 
@@ -17,19 +18,19 @@ public class LoginModel : PageModel
     private readonly IConfiguration _config;
 
     public LoginModel(
-        ReCaptchaService recaptcha,
-        IConfiguration config,
         SignInManager<ApplicationUser> signInManager,
         UserManager<ApplicationUser> userManager,
         AuditService audit,
-        EmailOtpService otp)
+        EmailOtpService otp,
+        ReCaptchaService recaptcha,
+        IConfiguration config)
     {
-        _recaptcha = recaptcha;
-        _config = config;
         _signInManager = signInManager;
         _userManager = userManager;
         _audit = audit;
         _otp = otp;
+        _recaptcha = recaptcha;
+        _config = config;
     }
 
     [BindProperty]
@@ -37,13 +38,16 @@ public class LoginModel : PageModel
 
     public string ReCaptchaSiteKey => _config["GoogleReCaptcha:SiteKey"] ?? "";
 
+    public void OnGet() { }
+
     public async Task<IActionResult> OnPostAsync()
     {
+        // verify captcha first (reCAPTCHA v3)
         var token = Request.Form["g-recaptcha-response"].ToString();
+        var verify = await _recaptcha.VerifyTokenAsync(token);
 
-        // For v2 keys, only success is available. Accept success==true.
-        var (success, score, action, errors) = await _recaptcha.VerifyTokenAsync(token);
-        if (!success)
+        const double MinScore = 0.5;
+        if (!verify.Success || verify.Score < MinScore || !string.Equals(verify.Action, "login", StringComparison.OrdinalIgnoreCase))
         {
             ModelState.AddModelError(string.Empty, "CAPTCHA verification failed. Please try again.");
             return Page();
@@ -54,6 +58,7 @@ public class LoginModel : PageModel
 
         var user = await _userManager.FindByEmailAsync(Input.Email);
 
+        // Prevent user enumeration
         if (user == null)
         {
             await _audit.LogAsync("LoginFail", null, Input.Email);
@@ -79,15 +84,23 @@ public class LoginModel : PageModel
             return Page();
         }
 
+        // ✅ Generate + Send OTP
         var otp = await _otp.GenerateOtpAsync(user);
+
+        System.Diagnostics.Debug.WriteLine($"[OTP DEBUG] {user.Email} OTP: {otp}");
+        Console.WriteLine($"[OTP DEBUG] {user.Email} OTP: {otp}");
+
         await _otp.SendOtpAsync(user, otp);
+
         await _audit.LogAsync("TwoFAChallenge", user.Id, user.Email);
 
-        // TEMP DEBUG: surface OTP to next page — remove in production
-        TempData["OtpDebug"] = otp;
-
+        // Ensure NOT logged in yet
         await _signInManager.SignOutAsync();
+
+        // Save email for VerifyOtp page
         TempData["OtpEmail"] = user.Email;
+
+        // ✅ VerifyOtp is OUTSIDE Accounts
         return RedirectToPage("/VerifyOtp");
     }
 }

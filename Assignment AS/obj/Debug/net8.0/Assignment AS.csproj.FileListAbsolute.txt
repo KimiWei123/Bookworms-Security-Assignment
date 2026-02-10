@@ -67,6 +67,7 @@ C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\sta
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\staticwebassets.build.json.cache
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\Assignme.CA14086C.Up2Date
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\Assignment AS.dll
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\refint\Assignment AS.dll
@@ -284,4 +285,7 @@ C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\run
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\runtimes\win-x86\native\e_sqlite3.dll
 C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\Assignment AS.MvcApplicationPartsAssemblyInfo.cs
-C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\xunit.abstractions.dll
+C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\xunit.assert.dll
+C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\xunit.core.dll
+C:\Users\Wei jiaqi\source\repos\Assignment AS\Assignment AS\bin\Debug\net8.0\xunit.execution.dotnet.dll

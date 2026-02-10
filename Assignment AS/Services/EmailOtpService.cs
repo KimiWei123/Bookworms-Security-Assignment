@@ -1,7 +1,6 @@
 ﻿using Assignment_AS.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 using System.Net;
 using System.Net.Mail;
 
@@ -11,32 +10,32 @@ public class EmailOtpService
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IConfiguration _config;
-    private readonly ILogger<EmailOtpService> _logger;
 
-    public EmailOtpService(
-        UserManager<ApplicationUser> userManager,
-        IConfiguration config,
-        ILogger<EmailOtpService> logger)
+    public EmailOtpService(UserManager<ApplicationUser> userManager, IConfiguration config)
     {
         _userManager = userManager;
         _config = config;
-        _logger = logger;
     }
 
     public async Task<string> GenerateOtpAsync(ApplicationUser user)
     {
-        user.TwoFactorEnabled = true;
-        await _userManager.UpdateAsync(user);
+        // Ensure user has email
+        if (string.IsNullOrWhiteSpace(user.Email))
+            throw new InvalidOperationException("User email is required for OTP.");
 
-        return await _userManager.GenerateTwoFactorTokenAsync(
-            user, TokenOptions.DefaultEmailProvider);
+        // Turning on 2FA just for OTP: OK for assignment, but be aware it affects account state.
+        if (!user.TwoFactorEnabled)
+        {
+            user.TwoFactorEnabled = true;
+            await _userManager.UpdateAsync(user);
+        }
+
+        // Email provider token (often 6 digits if EmailSender is configured)
+        return await _userManager.GenerateTwoFactorTokenAsync(user, TokenOptions.DefaultEmailProvider);
     }
 
     public async Task SendOtpAsync(ApplicationUser user, string otp)
     {
-        // Always log OTP to debug output while troubleshooting. Remove in production.
-        _logger.LogInformation("[OTP DEBUG] To={Email} OTP={Otp}", user.Email, otp);
-
         var host = _config["Smtp:Host"];
         var portStr = _config["Smtp:Port"];
         var smtpUser = _config["Smtp:User"];
@@ -45,23 +44,22 @@ public class EmailOtpService
 
         var displayName = $"{user.FirstName} {user.LastName}".Trim();
         if (string.IsNullOrWhiteSpace(displayName))
-            displayName = user.Email!;
+            displayName = user.Email ?? "User";
 
-        // If SMTP not configured, show demo fallback
+        // Fallback (demo-safe)
         if (string.IsNullOrWhiteSpace(host) ||
             string.IsNullOrWhiteSpace(portStr) ||
             string.IsNullOrWhiteSpace(smtpUser) ||
             string.IsNullOrWhiteSpace(pass) ||
-            string.IsNullOrWhiteSpace(from))
+            string.IsNullOrWhiteSpace(from) ||
+            !int.TryParse(portStr, out var port))
         {
-            _logger.LogWarning("[OTP DEMO] Missing SMTP config — OTP for {Email}: {Otp}", user.Email, otp);
+            Console.WriteLine($"[OTP DEMO] Hello {displayName}, OTP: {otp}");
             return;
         }
 
         try
         {
-            int port = int.Parse(portStr);
-
             using var smtp = new SmtpClient(host, port)
             {
                 EnableSsl = true,
@@ -72,7 +70,7 @@ public class EmailOtpService
             using var msg = new MailMessage(from, user.Email!)
             {
                 Subject = "Your OTP Code",
-                Body = $@"
+                Body = $"""
 Hello {displayName},
 
 Your One-Time Password (OTP) is:
@@ -83,17 +81,15 @@ This OTP is valid for 5 minutes.
 
 Regards,
 Bookworms Security Team
-"
+"""
             };
 
             await smtp.SendMailAsync(msg);
-
-            _logger.LogInformation("[OTP SENT] To={Email}", user.Email);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "[SMTP FAILED] Sending OTP to {Email} failed: {Message}", user.Email, ex.Message);
-            _logger.LogWarning("[OTP DEMO FALLBACK] Hello {DisplayName}, OTP: {Otp}", displayName, otp);
+            Console.WriteLine($"[SMTP FAILED] {ex.Message}");
+            Console.WriteLine($"[OTP DEMO FALLBACK] Hello {displayName}, OTP: {otp}");
         }
     }
 

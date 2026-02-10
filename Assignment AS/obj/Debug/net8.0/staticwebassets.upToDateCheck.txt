@@ -65,3 +65,5 @@ wwwroot\uploads\5801d6d4-6529-48ad-b542-20a8beb381a3.jpg
 wwwroot\uploads\79ac5c1b-0ade-4d35-b3bb-9af95b127609.jpg
 wwwroot\uploads\a130db62-6a36-4c63-afbd-160e9e829dd7.jpg
 wwwroot\uploads\b698a68f-8cea-43f8-b07e-5ebaaf6ff585.jpg
+wwwroot\uploads\be20d97f-80db-4164-bd24-5aa0e72843bb.jpg
+wwwroot\uploads\ff821a61-78a5-41f0-b83c-d2bb3d553f54.jpg

@@ -1,4 +1,5 @@
 using Assignment_AS.Models;
+using Assignment_AS.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -10,11 +11,13 @@ public class EditProfileModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IWebHostEnvironment _env;
+    private readonly InputSanitizer _sanitizer;
 
-    public EditProfileModel(UserManager<ApplicationUser> userManager, IWebHostEnvironment env)
+    public EditProfileModel(UserManager<ApplicationUser> userManager, IWebHostEnvironment env, InputSanitizer sanitizer)
     {
         _userManager = userManager;
         _env = env;
+        _sanitizer = sanitizer;
     }
 
     public string? CurrentPhotoPath { get; set; }
@@ -22,12 +25,15 @@ public class EditProfileModel : PageModel
     public class EditProfileInput
     {
         [Required, MaxLength(50)]
+        [RegularExpression(@"^[A-Za-z]+(?:[ '\-][A-Za-z]+)*$", ErrorMessage = "First name may only contain letters, spaces, hyphens or apostrophes.")]
         public string FirstName { get; set; } = "";
 
         [Required, MaxLength(50)]
+        [RegularExpression(@"^[A-Za-z]+(?:[ '\-][A-Za-z]+)*$", ErrorMessage = "Last name may only contain letters, spaces, hyphens or apostrophes.")]
         public string LastName { get; set; } = "";
 
         [Required, MaxLength(20)]
+        [RegularExpression(@"^\d{8,20}$", ErrorMessage = "Mobile No must be digits only (8–20 digits).")]
         public string MobileNo { get; set; } = "";
 
         [Required, MaxLength(200)]
@@ -78,14 +84,15 @@ public class EditProfileModel : PageModel
         if (!ModelState.IsValid)
             return Page();
 
-        // 1) Update text fields
-        user.FirstName = Input.FirstName.Trim();
-        user.LastName = Input.LastName.Trim();
+        //1) Sanitize and update text fields to prevent stored XSS
+        user.FirstName = _sanitizer.SanitizeForStorage(Input.FirstName).Trim();
+        user.LastName = _sanitizer.SanitizeForStorage(Input.LastName).Trim();
+        // Mobile is digits-only by regex; still trim
         user.MobileNo = Input.MobileNo.Trim();
-        user.BillingAddress = Input.BillingAddress.Trim();
-        user.ShippingAddress = Input.ShippingAddress.Trim();
+        user.BillingAddress = _sanitizer.SanitizeForStorage(Input.BillingAddress).Trim();
+        user.ShippingAddress = _sanitizer.SanitizeForStorage(Input.ShippingAddress).Trim();
 
-        // 2) Optional Photo update
+        //2) Optional Photo update
         if (Input.Photo != null && Input.Photo.Length > 0)
         {
             var ext = Path.GetExtension(Input.Photo.FileName).ToLowerInvariant();
@@ -102,7 +109,7 @@ public class EditProfileModel : PageModel
                 return Page();
             }
 
-            const long maxBytes = 2 * 1024 * 1024; // 2MB
+            const long maxBytes = 2 * 1024 * 1024; //2MB
             if (Input.Photo.Length > maxBytes)
             {
                 ModelState.AddModelError("Input.Photo", "File too large. Max 2MB.");
@@ -137,7 +144,7 @@ public class EditProfileModel : PageModel
             CurrentPhotoPath = user.PhotoPath;
         }
 
-        // 3) Save
+        //3) Save
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
         {

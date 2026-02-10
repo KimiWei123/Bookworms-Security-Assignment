@@ -2,77 +2,65 @@
 @model Assignment_AS.Pages.Accounts.LoginModel
 
 <div class="auth-wrap">
-  <div class="auth-card" style="max-width: 560px;">
+    <div class="auth-card" style="max-width: 560px;">
 
-    <div class="auth-title" style="font-size: 30px;">Welcome back</div>
-    <div class="auth-subtitle">Login to continue</div>
+        <div class="auth-title" style="font-size: 30px;">Welcome back</div>
+        <div class="auth-subtitle">Login to continue</div>
 
-    <form method="post" id="loginForm">
-      @Html.AntiForgeryToken()
-      <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+        <form method="post">
+            @Html.AntiForgeryToken()
 
-      <div class="form-grid" style="grid-template-columns: 1fr;">
-        <div class="f-field">
-          <div class="f-label">Email*</div>
-          <input asp-for="Input.Email" placeholder="Enter your Email" />
-          <div class="f-error"><span asp-validation-for="Input.Email"></span></div>
-        </div>
+            <div class="form-grid" style="grid-template-columns: 1fr;">
 
-        <div class="f-field">
-          <div class="f-label">Password*</div>
-          <input asp-for="Input.Password" type="password" placeholder="Enter your Password" />
-          <div class="f-error"><span asp-validation-for="Input.Password"></span></div>
-        </div>
-      </div>
+                <div class="f-field">
+                    <div class="f-label">Email*</div>
+                    <input asp-for="Input.Email" placeholder="Enter your Email" />
+                    <div class="f-error"><span asp-validation-for="Input.Email"></span></div>
+                </div>
 
-      <div class="f-error" style="margin-top:14px;">
-        <div asp-validation-summary="All"></div>
-      </div>
+                <div class="f-field">
+                    <div class="f-label">Password*</div>
+                    <input asp-for="Input.Password" type="password" placeholder="Enter your Password" />
+                    <div class="f-error"><span asp-validation-for="Input.Password"></span></div>
+                </div>
 
-      <div class="actions" style="margin-top:18px;">
-        <button class="btn-next" type="submit">Login</button>
-      </div>
+            </div>
 
-      <div style="text-align:center; margin-top:12px;">
-        <span class="auth-subtitle">No account?</span>
-        <a asp-page="/Accounts/Register">Register</a>
-      </div>
-    </form>
+            <div style="margin-top:12px;">
+                <!-- reCAPTCHA v3 token will be added as hidden input -->
+                <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+            </div>
 
-  </div>
+            <div class="f-error" style="margin-top:14px;">
+                <div asp-validation-summary="All"></div>
+            </div>
+
+            <div class="actions" style="margin-top:18px;">
+                <button class="btn-next" type="submit">Login</button>
+            </div>
+
+            <div style="text-align:center; margin-top:8px;">
+                <a asp-page="/Accounts/ForgotPassword">Forgot password?</a>
+            </div>
+
+            <div style="text-align:center; margin-top:12px;">
+                <span class="auth-subtitle">No account?</span>
+                <a asp-page="/Accounts/Register">Register</a>
+            </div>
+        </form>
+
+    </div>
 </div>
 
 @section Scripts {
-  <!-- reCAPTCHA v3: load with render=siteKey -->
-  <script src="https://www.google.com/recaptcha/api.js?render=@Model.ReCaptchaSiteKey"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=@Model.ReCaptchaSiteKey"></script>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const form = document.getElementById('loginForm');
-      const siteKey = '@Model.ReCaptchaSiteKey';
-      if (!form) return;
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        // Fallback if grecaptcha not available
-        if (typeof grecaptcha === 'undefined') {
-          console.warn('grecaptcha not available — submitting without token');
-          form.submit();
-          return;
-        }
-
+    <script>
         grecaptcha.ready(function () {
-          grecaptcha.execute(siteKey, { action: 'login' }).then(function (token) {
-            const hidden = document.getElementById('g-recaptcha-response');
-            if (hidden) hidden.value = token;
-            form.submit();
-          }).catch(function (err) {
-            console.error('grecaptcha.execute error', err);
-            form.submit();
-          });
+            grecaptcha.execute('@Model.ReCaptchaSiteKey', { action: 'login' }).then(function (token) {
+                var el = document.getElementById('g-recaptcha-response');
+                if (el) el.value = token;
+            });
         });
-      }, { passive: false });
-    });
-  </script>
+    </script>
 }

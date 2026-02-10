@@ -1,204 +1,79 @@
 ﻿@page
 @model Assignment_AS.Pages.Accounts.EditProfileModel
-@{
-    ViewData["Title"] = "Edit Profile";
-}
-
-<style>
-    .auth-wrap {
-        min-height: calc(100vh - 120px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 32px 16px;
-        background: #f5f7ff;
-    }
-
-    .auth-card {
-        width: min(980px, 95vw);
-        background: #fff;
-        border-radius: 18px;
-        padding: 30px 34px;
-        box-shadow: 0 20px 50px rgba(0,0,0,.08);
-    }
-
-    .auth-title {
-        font-size: 34px;
-        font-weight: 900;
-        margin: 0 0 6px;
-    }
-
-    .auth-subtitle {
-        margin: 0 0 18px;
-        color: #667085;
-        font-size: 16px;
-    }
-
-    .row2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-    }
-
-    .f-label {
-        display: block;
-        font-weight: 800;
-        margin-bottom: 8px;
-    }
-
-    .f-input {
-        width: 100%;
-        height: 50px;
-        border-radius: 14px;
-        border: 1px solid #e5e7eb;
-        padding: 0 14px;
-        outline: none;
-    }
-
-        .f-input:focus {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 4px rgba(79,70,229,.12);
-        }
-
-    .f-area {
-        width: 100%;
-        border-radius: 14px;
-        border: 1px solid #e5e7eb;
-        padding: 12px 14px;
-        outline: none;
-        min-height: 92px;
-        resize: vertical;
-    }
-
-        .f-area:focus {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 4px rgba(79,70,229,.12);
-        }
-
-    .f-error {
-        color: #dc2626;
-        font-size: 14px;
-    }
-
-    .btn-primary {
-        margin-top: 14px;
-        height: 52px;
-        padding: 0 18px;
-        border-radius: 14px;
-        border: none;
-        background: #2f2ad9;
-        color: #fff;
-        font-weight: 900;
-        font-size: 16px;
-        width: 100%;
-        cursor: pointer;
-    }
-
-    .btn-linkish {
-        display: inline-block;
-        margin-top: 10px;
-        text-decoration: none;
-        font-weight: 800;
-    }
-
-    .photo-box {
-        display: flex;
-        gap: 14px;
-        align-items: center;
-        margin-top: 10px;
-        padding: 12px;
-        border-radius: 16px;
-        border: 1px solid rgba(0,0,0,.06);
-        background: rgba(249,250,251,.9);
-    }
-
-        .photo-box img {
-            width: 86px;
-            height: 86px;
-            border-radius: 16px;
-            object-fit: cover;
-            border: 1px solid rgba(0,0,0,.06);
-        }
-
-    /* Razor-safe media query */
-    @@media (max-width: 880px) {
-        .row2 {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
 
 <div class="auth-wrap">
-    <div class="auth-card">
-        <div class="auth-title">Edit Profile</div>
-        <div class="auth-subtitle">Update your details and profile photo.</div>
+ <div class="auth-card" style="max-width:720px; margin:0 auto;">
 
-        @if (TempData["Msg"] != null)
-        {
-            <div class="alert alert-success">@TempData["Msg"]</div>
-        }
+ <div class="auth-title">Edit Profile</div>
+ <div class="auth-subtitle">Update your details and profile photo.</div>
 
-        <div asp-validation-summary="All" class="text-danger mb-2"></div>
+ @if (TempData["Msg"] != null)
+ {
+ <div class="f-hint" style="margin-bottom:12px;">@TempData["Msg"]</div>
+ }
 
-        <form method="post" enctype="multipart/form-data">
-            @Html.AntiForgeryToken()
+ <form method="post" enctype="multipart/form-data" class="form-grid" style="grid-template-columns:1fr1fr; gap:16px;">
+ @Html.AntiForgeryToken()
 
-            <div class="row2">
-                <div class="mb-3">
-                    <label class="f-label" asp-for="Input.FirstName"></label>
-                    <input class="f-input" asp-for="Input.FirstName" />
-                    <span class="f-error" asp-validation-for="Input.FirstName"></span>
-                </div>
+ <div class="f-field">
+ <label class="f-label" asp-for="Input.FirstName"></label>
+ <input class="f-input" asp-for="Input.FirstName" />
+ <div class="f-error"><span asp-validation-for="Input.FirstName"></span></div>
+ </div>
 
-                <div class="mb-3">
-                    <label class="f-label" asp-for="Input.LastName"></label>
-                    <input class="f-input" asp-for="Input.LastName" />
-                    <span class="f-error" asp-validation-for="Input.LastName"></span>
-                </div>
-            </div>
+ <div class="f-field">
+ <label class="f-label" asp-for="Input.LastName"></label>
+ <input class="f-input" asp-for="Input.LastName" />
+ <div class="f-error"><span asp-validation-for="Input.LastName"></span></div>
+ </div>
 
-            <div class="mb-3">
-                <label class="f-label" asp-for="Input.MobileNo"></label>
-                <input class="f-input" asp-for="Input.MobileNo" />
-                <span class="f-error" asp-validation-for="Input.MobileNo"></span>
-            </div>
+ <div class="f-field" style="grid-column:1 / -1;">
+ <label class="f-label" asp-for="Input.MobileNo"></label>
+ <input class="f-input" asp-for="Input.MobileNo" />
+ <div class="f-error"><span asp-validation-for="Input.MobileNo"></span></div>
+ </div>
 
-            <div class="mb-3">
-                <label class="f-label" asp-for="Input.BillingAddress"></label>
-                <textarea class="f-area" asp-for="Input.BillingAddress"></textarea>
-                <span class="f-error" asp-validation-for="Input.BillingAddress"></span>
-            </div>
+ <div class="f-field" style="grid-column:1 / -1;">
+ <label class="f-label" asp-for="Input.BillingAddress"></label>
+ <textarea class="f-area" asp-for="Input.BillingAddress"></textarea>
+ <div class="f-error"><span asp-validation-for="Input.BillingAddress"></span></div>
+ </div>
 
-            <div class="mb-3">
-                <label class="f-label" asp-for="Input.ShippingAddress"></label>
-                <textarea class="f-area" asp-for="Input.ShippingAddress"></textarea>
-                <span class="f-error" asp-validation-for="Input.ShippingAddress"></span>
-            </div>
+ <div class="f-field" style="grid-column:1 / -1;">
+ <label class="f-label" asp-for="Input.ShippingAddress"></label>
+ <textarea class="f-area" asp-for="Input.ShippingAddress"></textarea>
+ <div class="f-error"><span asp-validation-for="Input.ShippingAddress"></span></div>
+ </div>
 
-            <div class="photo-box">
-                @if (!string.IsNullOrWhiteSpace(Model.CurrentPhotoPath))
-                {
-                    <img src="@Model.CurrentPhotoPath" alt="Current photo" />
-                }
-                else
-                {
-                    <img src="https://via.placeholder.com/86x86?text=Photo" alt="No photo" />
-                }
+ <div class="photo-box" style="grid-column:1 / -1; display:flex; gap:12px; align-items:center;">
+ <div style="width:110px; height:110px; flex:00110px;">
+ @if (!string.IsNullOrWhiteSpace(Model.CurrentPhotoPath))
+ {
+ <img src="@Url.Content(Model.CurrentPhotoPath)" alt="Current photo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" />
+ }
+ else
+ {
+ <img src="https://via.placeholder.com/110x110?text=Photo" alt="No photo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" />
+ }
+ </div>
 
-                <div style="flex:1">
-                    <label class="f-label" asp-for="Input.Photo">Update Photo (JPG only)</label>
-                    <input asp-for="Input.Photo" type="file" accept=".jpg,.jpeg,image/jpeg" class="form-control" />
-                    <div class="text-muted" style="font-size:13px; margin-top:6px;">Max 2MB</div>
-                    <span class="f-error" asp-validation-for="Input.Photo"></span>
-                </div>
-            </div>
+ <div style="flex:1">
+ <label class="f-label" asp-for="Input.Photo">Update Photo (JPG only)</label>
+ <input asp-for="Input.Photo" type="file" accept=".jpg,.jpeg,image/jpeg" class="form-control" />
+ <div class="text-muted" style="font-size:13px; margin-top:6px;">Max2MB</div>
+ <div class="f-error"><span asp-validation-for="Input.Photo"></span></div>
+ </div>
+ </div>
 
-            <button type="submit" class="btn-primary">Save Changes</button>
-            <a asp-page="/Index" class="btn-linkish">← Back to Home</a>
-        </form>
-    </div>
+ <div class="actions" style="grid-column:1 / -1; display:flex; gap:12px; align-items:center;">
+ <button type="submit" class="btn-next">Save Changes</button>
+ <a asp-page="/Index" class="btn-linkish">← Back to Home</a>
+ </div>
+ </form>
+
+ </div>
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+ <partial name="_ValidationScriptsPartial" />
 }
